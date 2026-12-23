@@ -4,7 +4,7 @@ import PlaceCard from './components/PlaceCard.vue'
 <template>
 <main>
 <h1>ที่เที่ยวในจังหวัดน่าefwน</h1>
-<p>กิตติพัฒนฺ์ อรรภาุภาพงศ์</p>
+<p>กิตติพัฒนฺ์ อรรภาุภาพงศ์ </p>
 <ul>
 
     <li>วัดภูมินทร์d</li>
