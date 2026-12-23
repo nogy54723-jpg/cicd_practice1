@@ -33,7 +33,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/deploy-pages@v4
-docker:
+
+  docker:
     needs: ci
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
@@ -46,4 +47,11 @@ docker:
           docker login -u "${{ secrets.DOCKER_USER }}" --password-stdin
       - run: docker build -t $IMAGE:${{ github.sha }} -t $IMAGE:latest .
       - run: docker push --all-tags $IMAGE
-     
+```[cite: 1, 2]
+
+### สิ่งที่แก้ให้
+* เยื้อง `- uses:` / `- run:` ใต้ `steps:` ให้ตรงกันทั้ง 3 job (`ci`, `deploy`, `docker`)[cite: 1, 2]
+* ย่อหน้า `docker:` 2 ช่องให้อยู่ระดับเดียวกับ `ci:` และ `deploy:` ใต้ `jobs:`[cite: 1, 2]
+* ลบช่องว่างเกินท้ายไฟล์[cite: 1, 2]
+
+*(หมายเหตุ: ถ้าตอนรัน `deploy` แล้วมี error เรื่อง `steps.deployment` ให้เช็กว่าใน `deploy` มี step ที่มี `id: deployment` ไหม แต่ถ้าโจทย์ให้มาแค่นี้ให้ลองรันก่อนได้เลยครับ)*
